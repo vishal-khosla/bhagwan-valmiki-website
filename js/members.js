@@ -1,6 +1,6 @@
 /**
  * Valmiki Sena Punjab - Member Profile Logic
- * Fetches member data from JSON and generates the digital ID & QR Code.
+ * Professional Version: Handles high-fidelity ID rendering and QR verification.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,24 +8,26 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 async function loadMemberProfile() {
-    const profileContainer = document.getElementById('profile-content');
+    const loader = document.getElementById('loader');
+    const idCard = document.getElementById('id-card');
+    const errorMessage = document.getElementById('error-message');
+    const actionButtons = document.getElementById('action-buttons');
     
-    // 1. Get the Member ID from the URL (e.g., profile.html?id=VSP001)
+    // 1. Get Member ID from URL
     const urlParams = new URLSearchParams(window.location.search);
     const memberId = urlParams.get('id');
 
     if (!memberId) {
-        showError(profileContainer, "No Member ID provided in the URL.");
+        showError("Invalid Access: No Member ID provided.");
         return;
     }
 
     try {
-        // 2. Fetch the member data from our JSON file
-        // Note: Using '../' because this script runs from inside the /members/ folder
+        // 2. Fetch the member database
         const response = await fetch('../data/members.json');
         
         if (!response.ok) {
-            throw new Error(`Failed to load member database.`);
+            throw new Error("Database connection failed.");
         }
 
         const members = await response.json();
@@ -34,103 +36,70 @@ async function loadMemberProfile() {
         const member = members.find(m => m.id === memberId);
 
         if (!member) {
-            showError(profileContainer, `Member with ID "${memberId}" not found in our records.`);
+            showError(`Identity record for "${memberId}" not found.`);
             return;
         }
 
-        // 4. Build and Display the ID Card
-        renderProfile(profileContainer, member);
+        // 4. Populate the HTML fields
+        document.getElementById('m-name').textContent = member.name;
+        document.getElementById('m-role').textContent = member.role;
+        document.getElementById('m-id').textContent = member.id;
+        document.getElementById('m-fatherName').textContent = member.fatherName;
+        document.getElementById('m-phone').textContent = `+91 ${member.phone}`;
+        document.getElementById('m-district').textContent = member.district;
+        document.getElementById('m-blood').textContent = member.bloodGroup || 'N/A';
+//        document.getElementById('m-issue').textContent = member.issueDate || '---';
+//        document.getElementById('m-valid').textContent = member.validTill || '---';
+        
+        // Update Image with fallback
+        const imgElement = document.getElementById('m-image');
+        imgElement.src = member.image;
+        imgElement.onerror = () => { imgElement.src = '../assets/images/placeholder-avatar.png'; };
 
-        // 5. Generate the QR Code
+        // Verification Badge logic
+        const statusBadge = document.getElementById('m-status');
+        if (member.status === "Verified") {
+            statusBadge.innerHTML = '<i class="fas fa-check-circle me-1"></i>Verified';
+            statusBadge.style.backgroundColor = "#10B981";
+        } else {
+            statusBadge.innerHTML = '<i class="fas fa-clock me-1"></i>Pending';
+            statusBadge.style.backgroundColor = "#f59e0b";
+        }
+
+        // 5. Generate QR Code for live verification
         generateQRCode(member.id);
 
+        // 6. Reveal the Card
+        loader.style.display = 'none';
+        idCard.style.display = 'block';
+        actionButtons.style.display = 'block';
+
     } catch (error) {
-        console.error("Error loading profile:", error);
-        showError(profileContainer, "An error occurred while loading the member profile. Please try again later.");
+        console.error("Profile Load Error:", error);
+        showError("An encrypted error occurred while verifying the profile.");
     }
 }
 
-function renderProfile(container, member) {
-    // Generate the HTML for the ID Card dynamically
-    const profileHTML = `
-        <div class="id-card">
-            <div class="id-card-header">
-                <h2>Valmiki Sena Punjab</h2>
-                <p>Official Digital Identity Card</p>
-            </div>
-            
-            <img src="${member.image}" alt="${member.name}" class="member-photo" onerror="this.src='../assets/images/placeholder-avatar.png'">
-            
-            <div class="member-details">
-                <h3 class="member-name">${member.name}</h3>
-                <p class="member-role">${member.role}</p>
-                
-                <div class="info-grid">
-                    <div class="info-item">
-                        <i class="fas fa-id-badge"></i>
-                        <div>
-                            <small style="color: var(--text-muted); display: block;">ID Number</small>
-                            <strong>${member.id}</strong>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <small style="color: var(--text-muted); display: block;">District</small>
-                            <strong>${member.district}</strong>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <small style="color: var(--text-muted); display: block;">Contact</small>
-                            <strong>+91 ${member.phone}</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="qr-section">
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px;">Scan to verify identity</p>
-                    <div id="qrcode"></div>
-                </div>
-            </div>
-        </div>
-        
-        <div style="text-align: center; margin-top: 20px;">
-            <button onclick="window.print()" class="btn-primary">
-                <i class="fas fa-download"></i> Download / Print ID Card
-            </button>
-        </div>
-    `;
-
-    container.innerHTML = profileHTML;
-}
-
 function generateQRCode(memberId) {
-    // Get the exact URL for this member's profile
-    // This allows someone scanning the QR code on a physical card to open this web page
+    // This creates the URL that will be encoded in the QR
     const profileUrl = window.location.origin + window.location.pathname + "?id=" + memberId;
     
     const qrContainer = document.getElementById("qrcode");
-    qrContainer.innerHTML = ""; // Clear any existing content
+    qrContainer.innerHTML = ""; 
 
-    // Use the QRCode.js library loaded in the HTML
     new QRCode(qrContainer, {
         text: profileUrl,
-        width: 120,
-        height: 120,
-        colorDark : "#0D47A1", // Using the Royal Blue from our theme
+        width: 80, // Slightly smaller for the new footer layout
+        height: 80,
+        colorDark : "#0A2558", // Professional Dark Blue
         colorLight : "#ffffff",
         correctLevel : QRCode.CorrectLevel.H
     });
 }
 
-function showError(container, message) {
-    container.innerHTML = `
-        <div class="card error-message">
-            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 15px; color: #ef4444;"></i>
-            <p>${message}</p>
-            <a href="../index.html" class="btn-outline" style="color: var(--royal-blue); border-color: var(--royal-blue); margin-top: 20px;">Return to Home</a>
-        </div>
-    `;
+function showError(message) {
+    document.getElementById('loader').style.display = 'none';
+    const errorBox = document.getElementById('error-message');
+    document.getElementById('error-text').textContent = message;
+    errorBox.style.display = 'block';
 }

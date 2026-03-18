@@ -3,149 +3,290 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Member Profile | Valmiki Sena Punjab</title>
+    <title>Verified Identity | Bhagwan Valmiki Sena Punjab</title>
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="../css/style.css">
-
     <style>
-        /* Specific styles for the ID Card / Profile layout */
-        .profile-container {
-            max-width: 600px;
-            margin: 60px auto;
-            padding: 20px;
+        :root {
+            --primary-blue: #0A2558;
+            --gold-accent: #D4AF37;
+            --bhagwa-orange: #FF671F;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
         }
 
-        .id-card {
-            background: var(--white);
-            border-radius: var(--border-radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-hover);
-            border: 1px solid #e2e8f0;
-            text-align: center;
-            position: relative;
-        }
-
-        .id-card-header {
-            background: var(--gradient-primary);
-            color: var(--white);
-            padding: 25px 20px 60px;
-        }
-
-        .id-card-header h2 {
-            color: var(--white);
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-        }
-
-        .id-card-header p {
-            opacity: 0.9;
-            font-size: 0.9rem;
-        }
-
-        .member-photo {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 5px solid var(--white);
-            background-color: var(--light-bg);
-            margin: -70px auto 20px;
-            object-fit: cover;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .member-details {
-            padding: 0 30px 30px;
-        }
-
-        .member-name {
-            font-size: 1.8rem;
-            color: var(--text-dark);
-            margin-bottom: 5px;
-        }
-
-        .member-role {
-            color: var(--bhagwa-orange);
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-            text-align: left;
-            margin-bottom: 30px;
-            background: var(--light-bg);
-            padding: 20px;
-            border-radius: var(--border-radius);
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .info-item i {
-            color: var(--royal-blue);
-            font-size: 1.2rem;
-            width: 20px;
-            text-align: center;
-        }
-
-        .qr-section {
-            border-top: 2px dashed #e2e8f0;
-            padding-top: 20px;
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 15px;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 80px 20px 40px; /* Top padding for the Navbar */
         }
 
-        #qrcode {
-            padding: 10px;
-            background: var(--white);
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
+        /* Navigation Bar Styling */
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 2px solid var(--bhagwa-orange);
+            padding: 10px 20px;
         }
 
-        .error-message {
-            color: #ef4444;
-            padding: 40px;
-            text-align: center;
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-blue) !important;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link-home {
+            color: var(--text-dark);
+            text-decoration: none;
             font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link-home:hover {
+            color: var(--bhagwa-orange);
+        }
+
+        /* ID Card Container */
+        .id-container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* The Card with Logo Watermark */
+        .id-card {
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #e2e8f0;
+            display: none; 
+        }
+
+        /* Logo Watermark */
+        .id-card::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 60%;
+            background-image: url('../assets/images/logo.jpeg');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.06;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .id-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #153a7a 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 25px 15px 55px;
+            position: relative;
+            z-index: 1;
+            border-bottom: 4px solid var(--gold-accent);
+        }
+
+        .header-logo {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: white;
+        }
+
+        .id-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* Photo & Details Styling */
+        .photo-wrapper {
+            position: relative;
+            z-index: 2;
+            margin: -45px auto 15px;
+            width: 130px;
+            height: 140px;
+            background: #fff;
+            padding: 4px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .photo-wrapper img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 6px;
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: -10px; left: 50%; transform: translateX(-50%);
+            padding: 4px 14px; border-radius: 20px;
+            font-size: 0.65rem; font-weight: 700; border: 2px solid white;
+            color: white; white-space: nowrap;
+        }
+
+        .data-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            padding: 0 20px 20px; text-align: left; position: relative; z-index: 1;
+        }
+
+        .data-item {
+            background: rgba(248, 250, 252, 0.8); padding: 8px;
+            border-radius: 6px; border-left: 3px solid var(--primary-blue);
+        }
+
+        
+
+        .data-item-1 {
+            background: rgba(248, 250, 252, 0.8); 
+            padding: 8px;
+            border-radius: 6px; 
+            border-left: 3px solid var(--primary-blue);
+            grid-column: span 2; /* This forces the address to take up the full row */
+        }
+
+        .data-label { display: block; font-size: 0.6rem; color: var(--text-muted); font-weight: 700; }
+        .data-value { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-dark); }
+
+        .data-label-1 { display: block; font-size: 0.6rem; color: var(--text-muted); font-weight: 700; }
+        .data-value-1 { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-dark); }
+
+
+        
+
+        /* Footer & Bottom Strip */
+        .id-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+            position: relative; z-index: 1;
+        }
+
+        .card-bottom-strip {
+            background: var(--primary-blue); color: white;
+            text-align: center; padding: 6px; font-size: 0.6rem;
+        }
+
+        @media print {
+            .navbar, #action-buttons { display: none !important; }
+            body { padding: 0; }
         }
     </style>
 </head>
-<body class="bg-light">
+<body>
 
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <h1 class="logo-text">Valmiki Sena Punjab</h1>
+    <nav class="navbar fixed-top w-100">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="https://bhagwan-valmiki-sena.vercel.app/">
+                <img src="../assets/images/logo.jpeg" alt="Logo" width="30" height="30" class="me-2 rounded-circle">
+                BVSP Official
             </a>
-            <a href="../index.html" class="btn-outline" style="color: var(--royal-blue); border-color: var(--royal-blue);"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <a href="https://bhagwan-valmiki-sena.vercel.app/" class="nav-link-home">
+                <i class="fas fa-home me-1"></i> Home
+            </a>
         </div>
-    </header>
+    </nav>
 
-    <main class="profile-container">
-        <div id="profile-content">
-            <div class="card text-center" style="padding: 50px;">
-                <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--royal-blue); margin-bottom: 15px;"></i>
-                <p>Loading member data...</p>
+    <div class="id-container">
+        <div id="loader" class="text-center">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-3 text-muted small fw-bold">VERIFYING IDENTITY...</p>
+        </div>
+
+        <div id="error-message" class="alert alert-danger shadow-sm" style="display: none;">
+            <i class="fas fa-shield-alt fs-4 mb-2"></i>
+            <h6 class="fw-bold">Invalid Credential</h6>
+            <p id="error-text" class="small mb-0"></p>
+        </div>
+
+        <div class="id-card" id="id-card">
+            <div class="id-header">
+                <img src="../assets/images/logo.jpeg" class="header-logo" alt="Logo">
+                <h1>Bhagwan Valmiki Sena</h1>
+                <p>Punjab Unit | Digital Identity Card</p>
+            </div>
+
+            <div class="photo-wrapper">
+                <img id="m-image" src="" alt="Member Photo">
+                <div class="status-badge" id="m-status">Verified</div>
+            </div>
+
+            <div class="text-center mb-3">
+                <h2 class="h5 fw-bold text-uppercase mb-0" id="m-name">-</h2>
+                <span class="text-bhagwa fw-semibold small" id="m-role" style="color: var(--bhagwa-orange);">-</span>
+            </div>
+
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="data-label">Unique ID Number</span>
+                    <span class="data-value" id="m-id">-</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Blood Group</span>
+                    <span class="data-value text-danger" id="m-blood">-</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Father Name</span>
+                    <span class="data-value" id="m-fatherName">-</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Phone</span>
+                    <span class="data-value" id="m-phone">-</span>
+                </div>
+                <div class="data-item-1">
+                    <span class="data-label-1">Address</span>
+                    <span class="data-value-1" id="m-district">-</span>
+                </div>
+                
+                <!--<div class="data-item">
+                    <span class="data-label">Issue Date</span>
+                    <span class="data-value" id="m-issue">-</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Valid Till</span>
+                    <span class="data-value" id="m-valid">-</span>
+                </div>--->
+            </div>
+
+            <div class="id-footer">
+                <div class="qr-wrapper" id="qrcode" style="background: white; padding: 4px; border: 1px solid #ddd;"></div>
+                <div class="auth-signature text-center">
+                    <div style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #0A2558; font-style: italic; font-weight: 700;">V. Khosla</div>
+                    <p style="font-size: 0.6rem; border-top: 1px solid #ccc; padding-top: 2px;">Issuing Authority</p>
+                </div>
+            </div>
+            
+            <div class="card-bottom-strip">
+                WWW.BHAGWAN-VALMIKI-SENA.VERCEL.APP
             </div>
         </div>
-    </main>
+
+        <div class="text-center mt-4" id="action-buttons" style="display: none;">
+            <button onclick="window.print()" class="btn btn-dark px-4 rounded-pill btn-sm shadow">
+                <i class="fas fa-print me-2"></i>Download ID Card
+            </button>
+        </div>
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    
     <script src="../js/members.js"></script>
 </body>
 </html>

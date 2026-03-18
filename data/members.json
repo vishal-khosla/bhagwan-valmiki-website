@@ -2,25 +2,40 @@
   {
     "id": "VSP001",
     "name": "Vishal Khosla",
-    "role": "President",
-    "phone": "9876543210",
-    "district": "Hoshiarpur",
-    "image": "../assets/images/member1.jpg"
+    "fatherName": "Shri. Ram L",
+    "role": "Punjab President",
+    "phone": "78892 66247",
+    "district": "Tanda Urmar, Distt. Hoshiarpur (PB) - 144204",
+    "bloodGroup": "Unknown",
+    "issueDate": "15/01/2024",
+    "validTill": "14/01/2029",
+    "status": "Verified",
+    "image": "../assets/members/president.jpeg"
   },
   {
     "id": "VSP002",
     "name": "Gurpreet Singh",
+    "fatherName": "Sh. Baldev Singh",
     "role": "District Coordinator",
-    "phone": "9876543211",
+    "phone": "98765 43211",
     "district": "Ludhiana",
+    "bloodGroup": "B+",
+    "issueDate": "20/02/2024",
+    "validTill": "19/02/2029",
+    "status": "Verified",
     "image": "../assets/images/member2.jpg"
   },
   {
     "id": "VSP003",
     "name": "Amit Valmiki",
+    "fatherName": "Sh. Som Nath",
     "role": "Youth Leader",
-    "phone": "9876543212",
+    "phone": "98765 43212",
     "district": "Jalandhar",
+    "bloodGroup": "A+",
+    "issueDate": "10/03/2024",
+    "validTill": "09/03/2029",
+    "status": "Verified",
     "image": "../assets/images/member3.jpg"
   }
 ]
