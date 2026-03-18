@@ -1,0 +1,13 @@
+[
+  {
+    "id": "EVT001",
+    "title": "Dr. B.R. Ambedkar Jayanti Celebration",
+    "date": "April 14, 2026",
+    "time": "10:00 AM - 2:00 PM",
+    "location": "Tanda, Punjab",
+    "short_description": "Join us to honor the chief architect of the Indian Constitution, Dr. B.R. Ambedkar. The event includes a seminar on education and social equality.",
+    "full_description": "A grand celebration marking the birth anniversary of Babasaheb Dr. B.R. Ambedkar. We will be hosting guest speakers, distributing educational materials to underprivileged students, and holding a community lunch (Langar).",
+    "image": "../assets/images/ambedkar-jayanti.jpeg",
+    "status": "upcoming"
+  }
+]

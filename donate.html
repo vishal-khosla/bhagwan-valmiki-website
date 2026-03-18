@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | Valmiki Sena Punjab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .page-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .donation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .donation-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+            border-top: 5px solid var(--royal-blue);
+        }
+
+        .upi-card {
+            text-align: center;
+            border-top-color: var(--bhagwa-orange);
+        }
+
+        .qr-container {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            display: inline-block;
+            margin: 20px 0;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .qr-container img {
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .bank-details-list {
+            margin-top: 20px;
+        }
+
+        .bank-details-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.1rem;
+        }
+
+        .bank-details-list li:last-child {
+            border-bottom: none;
+        }
+
+        .bank-details-list strong {
+            color: var(--royal-blue);
+        }
+
+        .copy-btn {
+            background: none;
+            color: var(--text-muted);
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .copy-btn:hover {
+            color: var(--bhagwa-orange);
+        }
+
+        @media (max-width: 992px) {
+            .donation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logos/logo-placeholder.png" alt="Valmiki Sena Punjab" class="logo-img" onerror="this.style.display='none'">
+                <h1 class="logo-text">Valmiki Sena Punjab</h1>
+            </a>
+            
+            <nav class="nav-links">
+                <ul id="nav-menu">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="lang-switch" class="btn-secondary">ਪੰਜਾਬੀ / EN</button>
+                <a href="donate.html" class="btn-primary active" data-i18n="nav_donate">Donate</a>
+                <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-i18n="donate_header_title">Support Our Cause</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;" data-i18n="donate_header_desc">Your contribution helps us educate youth, organize health camps, and uplift the community.</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="donation-grid">
+                
+                <div class="donation-card">
+                    <h3><i class="fas fa-university" style="color: var(--royal-blue); margin-right: 10px;"></i> Direct Bank Transfer</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">You can directly transfer funds to our official organization bank account.</p>
+                    
+                    <ul class="bank-details-list">
+                        <li>
+                            <span>Account Name:</span>
+                            <strong>Valmiki Sena Punjab</strong>
+                        </li>
+                        <li>
+                            <span>Bank Name:</span>
+                            <strong>State Bank of India</strong>
+                        </li>
+                        <li>
+                            <span>Account Number:</span>
+                            <strong>
+                                <span id="acc-num">31234567890</span>
+                                <button class="copy-btn" onclick="copyText('acc-num')" title="Copy Account Number"><i class="far fa-copy"></i></button>
+                            </strong>
+                        </li>
+                        <li>
+                            <span>IFSC Code:</span>
+                            <strong>
+                                <span id="ifsc-code">SBIN0001234</span>
+                                <button class="copy-btn" onclick="copyText('ifsc-code')" title="Copy IFSC"><i class="far fa-copy"></i></button>
+                            </strong>
+                        </li>
+                        <li>
+                            <span>Branch:</span>
+                            <strong>Civil Lines, Jalandhar</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="donation-card upi-card">
+                    <h3><i class="fas fa-qrcode" style="color: var(--bhagwa-orange); margin-right: 10px;"></i> Scan & Pay (UPI)</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">Use Google Pay, PhonePe, Paytm, or any UPI app.</p>
+                    
+                    <div class="qr-container">
+                        <img src="assets/images/upi-qr-placeholder.png" alt="Valmiki Sena Punjab UPI QR Code" onerror="this.src='https://via.placeholder.com/250?text=Upload+Your+UPI+QR'">
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-size: 1.1rem;">
+                        <span style="color: var(--text-muted);">UPI ID:</span><br>
+                        <strong>
+                            <span id="upi-id">valmikisena@sbi</span>
+                            <button class="copy-btn" onclick="copyText('upi-id')" title="Copy UPI ID"><i class="far fa-copy"></i></button>
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center" style="margin-top: 50px;">
+                <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+                    <em>Note: Valmiki Sena Punjab is a registered non-profit organization. All donations are utilized transparently for community welfare programs. For any donation-related queries, please contact our support team.</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4 class="footer-logo">Valmiki Sena Punjab</h4>
+                <p data-i18n="footer_desc">Dedicated to the upliftment, unity, and welfare of the community.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_links_title">Quick Links</h4>
+                <ul>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                    <li><a href="donate.html" data-i18n="nav_donate">Donate</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 data-i18n="footer_contact_title">Contact Us</h4>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> info@valmikisenapb.org</p>
+                <p><i class="fas fa-map-marker-alt"></i> Head Office, Jalandhar, Punjab</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Valmiki Sena Punjab. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    
+    <script>
+        function copyText(elementId) {
+            const textToCopy = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("Copied: " + textToCopy);
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

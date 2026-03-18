@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Valmiki Sena Punjab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .page-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Gallery Grid Layout */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding-top: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            background: var(--light-bg);
+            aspect-ratio: 4 / 3; /* Keeps all images uniformly shaped */
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(13, 71, 161, 0.9), transparent);
+            padding: 30px 20px 20px;
+            color: var(--white);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            color: var(--white);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .gallery-overlay span {
+            font-size: 0.85rem;
+            color: var(--bhagwa-orange);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logos/logo-placeholder.png" alt="Valmiki Sena Punjab" class="logo-img" onerror="this.style.display='none'">
+                <h1 class="logo-text">Valmiki Sena Punjab</h1>
+            </a>
+            
+            <nav class="nav-links">
+                <ul id="nav-menu">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" class="active" data-i18n="nav_gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="lang-switch" class="btn-secondary">ਪੰਜਾਬੀ / EN</button>
+                <!---<a href="donate.html" class="btn-primary" data-i18n="nav_donate">Donate</a>--->
+                <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-i18n="gallery_header_title">Photo Gallery</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;" data-i18n="gallery_header_desc">Glimpses of our community work, events, and initiatives across Punjab.</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div id="gallery-container" class="gallery-grid">
+                <div style="grid-column: 1/-1; text-align: center; padding: 50px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--royal-blue); margin-bottom: 15px;"></i>
+                    <p>Loading gallery images...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4 class="footer-logo">Valmiki Sena Punjab</h4>
+                <p data-i18n="footer_desc">Dedicated to the upliftment, unity, and welfare of the community.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_links_title">Quick Links</h4>
+                <ul>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                    <!--<li><a href="donate.html" data-i18n="nav_donate">Donate</a></li>--->
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 data-i18n="footer_contact_title">Contact Us</h4>
+                <p><i class="fas fa-phone"></i> +91 XXXXXXXXXXX</p>
+                <p><i class="fas fa-envelope"></i> valmikisena.punjab@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Head Office, Tanda, Punjab</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Valmiki Sena Punjab. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('gallery-container');
+            
+            try {
+                const response = await fetch('data/gallery.json');
+                if (!response.ok) throw new Error('Failed to fetch gallery');
+                const images = await response.json();
+                
+                container.innerHTML = ''; // Clear loading spinner
+                
+                if (images.length === 0) {
+                    container.innerHTML = '<p class="text-center" style="grid-column: 1/-1;">No images available in the gallery.</p>';
+                    return;
+                }
+
+                images.forEach(img => {
+                    const imgHTML = `
+                        <div class="gallery-item">
+                            <img src="${img.image}" alt="${img.title}" class="gallery-img" onerror="this.src='assets/images/placeholder-event.jpg'">
+                            <div class="gallery-overlay">
+                                <span>${img.category}</span>
+                                <h4>${img.title}</h4>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += imgHTML;
+                });
+            } catch (error) {
+                container.innerHTML = '<p class="text-center error-message" style="grid-column: 1/-1;">Could not load the gallery. Please try again later.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

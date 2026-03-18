@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Valmiki Sena Punjab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Specific styles for the About Page */
+        .page-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .vision-mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .vm-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+            border-top: 5px solid var(--bhagwa-orange);
+        }
+        .vm-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        .vm-card i {
+            color: var(--bhagwa-orange);
+            font-size: 2rem;
+        }
+        @media (max-width: 768px) {
+            .vision-mission-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logos/logo-placeholder.png" alt="Valmiki Sena Punjab" class="logo-img" onerror="this.style.display='none'">
+                <h1 class="logo-text">Valmiki Sena Punjab</h1>
+            </a>
+            
+            <nav class="nav-links">
+                <ul id="nav-menu">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="about.html" class="active" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="lang-switch" class="btn-secondary">ਪੰਜਾਬੀ / EN</button>
+                <!---<a href="donate.html" class="btn-primary" data-i18n="nav_donate">Donate</a>--->
+                <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-i18n="about_header_title">About Valmiki Sena Punjab</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;" data-i18n="about_header_desc">Empowering the people through education, and social welfare across the world.</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                <h2 class="section-title" data-i18n="who_we_are_title">Who We Are</h2>
+                <!---<p style="font-size: 1.1rem; color: var(--text-muted); margin-top: 20px; text-align: justify;" data-i18n="who_we_are_text">
+                    Valmiki Sena Punjab is a dedicated socio-cultural organization committed to the upliftment and empowerment of the Valmiki community across the state of Punjab. Founded on the principles of equality, education, and social justice, our organization works tirelessly at the grassroots level to ensure that the teachings and legacy of Maharishi Valmiki Ji are preserved and practiced. We act as a bridge between the community and developmental resources, striving for a future where every individual lives with dignity and opportunity.
+                </p>---->
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="vision-mission-grid">
+                <div class="vm-card">
+                    <h3 data-i18n="mission_heading"><i class="fas fa-bullseye"></i> Our Mission</h3>
+                    <!---<p style="color: var(--text-muted); line-height: 1.8;" data-i18n="mission_full_text">
+                        Our mission is to eradicate social inequalities through focused educational initiatives, healthcare camps, and legal awareness. We aim to empower the youth by providing them with the necessary tools, guidance, and scholarships to excel in their academic and professional pursuits, thereby transforming the socio-economic landscape of our community.
+                    </p>---->
+                </div>
+                
+                <div class="vm-card">
+                    <h3 data-i18n="vision_heading"><i class="fas fa-eye"></i> Our Vision</h3>
+                    <!---<p style="color: var(--text-muted); line-height: 1.8;" data-i18n="vision_full_text">
+                        We envision a progressive, united, and self-reliant society that honors its rich cultural heritage while embracing modern advancements. A society where discrimination is a thing of the past, and every individual, inspired by the Ramayana and the wisdom of Bhagwan Valmiki Ji, contributes positively to the nation-building process.
+                    </p>---->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4 class="footer-logo">Valmiki Sena Punjab</h4>
+                <p data-i18n="footer_desc">Dedicated to the upliftment, unity, and welfare of the community.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_links_title">Quick Links</h4>
+                <ul>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                    <!---<li><a href="donate.html" data-i18n="nav_donate">Donate</a></li>---->
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 data-i18n="footer_contact_title">Contact Us</h4>
+                <p><i class="fas fa-phone"></i> +91 XXXXXXXXXX</p>
+                <p><i class="fas fa-envelope"></i> valmikisena.punjab@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Head Office, Tanda, Punjab</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Valmiki Sena Punjab. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

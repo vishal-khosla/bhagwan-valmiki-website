@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valmiki Sena Punjab | Unity, Service, Strength</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="announcement-banner">
+        <p data-i18n="announcement">Welcome to the official website of Valmiki Sena Punjab. Join us in our mission for social upliftment!</p>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logos/logo-placeholder.png" alt="Valmiki Sena Punjab Logo" class="logo-img" onerror="this.style.display='none'">
+                <h1 class="logo-text">Valmiki Sena Punjab</h1>
+            </a>
+            
+            <nav class="nav-links">
+                <ul id="nav-menu">
+                    <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                    <li><a href="members/profile.html" data-i18n="nav_members">Members</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="lang-switch" class="btn-secondary">ਪੰਜਾਬੀ / EN</button>
+                <!--<a href="donate.html" class="btn-primary" data-i18n="nav_donate">Donate</a>--->
+                <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container hero-content">
+            <h2 class="hero-title" data-i18n="hero_title">Unity, Service, and Strength</h2>
+            <p class="hero-tagline" data-i18n="hero_tagline">Empowering the people through education, and social welfare across the world.</p>
+            <div class="hero-buttons">
+                <a href="about.html" class="btn-primary btn-large" data-i18n="btn_learn_more">Learn More</a>
+                <a href="contact.html" class="btn-outline btn-large" data-i18n="btn_join_us">Join The Sena</a>
+            </div>
+        </div>
+        </section>
+
+    <section class="mission-section section-padding">
+        <div class="container text-center">
+            <h3 class="section-title" data-i18n="mission_title">Our Mission</h3>
+            <p class="section-subtitle" data-i18n="mission_desc">To build a strong, educated, and self-reliant society inspired by the teachings of Bhagwan Valmiki Ji.</p>
+            
+            <div class="grid-3">
+                <div class="card feature-card">
+                    <i class="fas fa-book-open card-icon"></i>
+                    <h4 data-i18n="card_edu_title">Education</h4>
+                    <p data-i18n="card_edu_desc">Promoting literacy and providing resources for the youth.</p>
+                </div>
+                <div class="card feature-card">
+                    <i class="fas fa-hands-helping card-icon"></i>
+                    <h4 data-i18n="card_welfare_title">Social Welfare</h4>
+                    <p data-i18n="card_welfare_desc">Supporting families in need and organizing health camps.</p>
+                </div>
+                <div class="card feature-card">
+                    <i class="fas fa-om card-icon"></i>
+                    <h4 data-i18n="card_culture_title">Cultural Heritage</h4>
+                    <p data-i18n="card_culture_desc">Preserving and celebrating our rich history and traditions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="events-preview-section section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h3 class="section-title" data-i18n="events_preview_title">Upcoming Events</h3>
+                <a href="events.html" class="link-more" data-i18n="view_all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div id="events-preview-grid" class="grid-3">
+                <div class="loading-spinner">Loading events...</div>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/919876543210" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4 class="footer-logo">Valmiki Sena Punjab</h4>
+                <p data-i18n="footer_desc">For the People, By the People, Dedicated to the Progress, Unity, and Welfare of the Community.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_links_title">Quick Links</h4>
+                <ul>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                    <!--<li><a href="donate.html" data-i18n="nav_donate">Donate</a></li>-->
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 data-i18n="footer_contact_title">Contact Us</h4>
+                <p><i class="fas fa-phone"></i> +91 XXXXXXXXXXX</p>
+                <p><i class="fas fa-envelope"></i> valmikisena.punjab@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Head Office, Tanda, Punjab</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Valmiki Sena Punjab. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

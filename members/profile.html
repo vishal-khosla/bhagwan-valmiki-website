@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Profile | Valmiki Sena Punjab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* Specific styles for the ID Card / Profile layout */
+        .profile-container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .id-card {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            position: relative;
+        }
+
+        .id-card-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 25px 20px 60px;
+        }
+
+        .id-card-header h2 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .id-card-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .member-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid var(--white);
+            background-color: var(--light-bg);
+            margin: -70px auto 20px;
+            object-fit: cover;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .member-details {
+            padding: 0 30px 30px;
+        }
+
+        .member-name {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .member-role {
+            color: var(--bhagwa-orange);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            text-align: left;
+            margin-bottom: 30px;
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-item i {
+            color: var(--royal-blue);
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .qr-section {
+            border-top: 2px dashed #e2e8f0;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #qrcode {
+            padding: 10px;
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .error-message {
+            color: #ef4444;
+            padding: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <h1 class="logo-text">Valmiki Sena Punjab</h1>
+            </a>
+            <a href="../index.html" class="btn-outline" style="color: var(--royal-blue); border-color: var(--royal-blue);"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </header>
+
+    <main class="profile-container">
+        <div id="profile-content">
+            <div class="card text-center" style="padding: 50px;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--royal-blue); margin-bottom: 15px;"></i>
+                <p>Loading member data...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <script src="../js/members.js"></script>
+</body>
+</html>

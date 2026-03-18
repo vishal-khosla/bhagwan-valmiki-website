@@ -1,0 +1,26 @@
+[
+  {
+    "id": "VSP001",
+    "name": "Vishal Khosla",
+    "role": "President",
+    "phone": "9876543210",
+    "district": "Hoshiarpur",
+    "image": "../assets/images/member1.jpg"
+  },
+  {
+    "id": "VSP002",
+    "name": "Gurpreet Singh",
+    "role": "District Coordinator",
+    "phone": "9876543211",
+    "district": "Ludhiana",
+    "image": "../assets/images/member2.jpg"
+  },
+  {
+    "id": "VSP003",
+    "name": "Amit Valmiki",
+    "role": "Youth Leader",
+    "phone": "9876543212",
+    "district": "Jalandhar",
+    "image": "../assets/images/member3.jpg"
+  }
+]

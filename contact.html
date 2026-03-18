@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Valmiki Sena Punjab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .page-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            background: var(--royal-blue);
+            color: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-info-card h3 {
+            color: var(--bhagwa-orange);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .info-list i {
+            font-size: 1.5rem;
+            color: var(--bhagwa-orange);
+            margin-top: 5px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+            border-top: 5px solid var(--bhagwa-orange);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+            box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .map-container {
+            margin-top: 50px;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logos/logo-placeholder.png" alt="Valmiki Sena Punjab" class="logo-img" onerror="this.style.display='none'">
+                <h1 class="logo-text">Valmiki Sena Punjab</h1>
+            </a>
+            
+            <nav class="nav-links">
+                <ul id="nav-menu">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                    <li><a href="contact.html" class="active" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="lang-switch" class="btn-secondary">ਪੰਜਾਬੀ / EN</button>
+                <!---<a href="donate.html" class="btn-primary" data-i18n="nav_donate">Donate</a>-->
+                <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-i18n="contact_header_title">Get In Touch</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;" data-i18n="contact_header_desc">Have questions or want to join our mission? We'd love to hear from you.</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <div class="contact-info-card">
+                    <h3 data-i18n="contact_info_title">Head Office</h3>
+                    <p style="opacity: 0.9; line-height: 1.6;">Valmiki Sena Punjab operates across the state to ensure community welfare and youth empowerment.</p>
+                    
+                    <ul class="info-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong style="display: block; margin-bottom: 5px;">Address</strong>
+                                <span>Tanda, Punjab 144204</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong style="display: block; margin-bottom: 5px;">Phone</strong>
+                                <span>+91 XXXXXXXXXX</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong style="display: block; margin-bottom: 5px;">Email</strong>
+                                <span>valmikisena.punjab@gmail.com</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 20px; color: var(--royal-blue); font-size: 1.8rem;">Follow us on Social Media</h3>
+                    <form id="contactForm" onsubmit="event.preventDefault(); alert('Thank you for your message! Our team will get back to you shortly.'); this.reset();">
+                        <div class="form-group">
+                            <a href="https://www.facebook.com/valmikisenapunjab" target="_blank" class="btn-primary" style="width: 100%; border-radius: 8px; text-align: center;">Visit Facebook Page</a>
+                        </div>
+                        <div class="form-group">
+                            <a href="https://www.instagram.com/valmikisenapunjab" target="_blank" class="btn-primary" style="width: 100%; border-radius: 8px; text-align: center;">Visit Instagram Page</a>
+                        </div>
+                        <div class="form-group">
+                            <a href="https://www.instagram.com/valmikisenapunjab" target="_blank" class="btn-primary" style="width: 100%; border-radius: 8px; text-align: center;">Visit Youtube Channel</a>
+                        </div>
+                        <div class="form-group">
+                            <a href="https://www.instagram.com/valmikisenapunjab" target="_blank" class="btn-primary" style="width: 100%; border-radius: 8px; text-align: center;">Visit Twitter Account</a>
+                        </div>
+                        
+                    </form>
+                </div>
+
+                <!---<div class="contact-form">
+                    <h3 style="margin-bottom: 20px; color: var(--royal-blue); font-size: 1.8rem;">Send a Message</h3>
+                    <form id="contactForm" onsubmit="event.preventDefault(); alert('Thank you for your message! Our team will get back to you shortly.'); this.reset();">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" class="form-control" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" required placeholder="Enter your 10-digit number">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" class="form-control">
+                                <option value="general">General Inquiry</option>
+                                <option value="membership">Membership</option>
+                                <option value="donation">Donation Queries</option>
+                                <option value="events">Event Information</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" class="form-control" required placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; border-radius: 8px;">Send Message</button>
+                    </form>
+                </div>---->
+
+            </div>
+
+            <!---<div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108933.22018260756!2d75.50346083863484!3d31.325997424606778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a5a5747a9eb91%3A0xc74b34c05aa5b4b8!2sJalandhar%2C%20Punjab!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>--->
+        </div>
+    </section>
+
+    <a href="https://wa.me/919876543210" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4 class="footer-logo">Valmiki Sena Punjab</h4>
+                <p data-i18n="footer_desc">Dedicated to the upliftment, unity, and welfare of the community.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_links_title">Quick Links</h4>
+                <ul>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                    <!---<li><a href="donate.html" data-i18n="nav_donate">Donate</a></li>--->
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 data-i18n="footer_contact_title">Contact Us</h4>
+                <p><i class="fas fa-phone"></i> +91 XXXXXXXXXXX</p>
+                <p><i class="fas fa-envelope"></i> valmikisena.punjab@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Head Office, Tanda, Punjab</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Valmiki Sena Punjab. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
