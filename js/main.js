@@ -40,7 +40,7 @@ function initMobileMenu() {
 // but this acts exactly like fetching from a translations.json file.
 const translations = {
     "en": {
-        "announcement": "Welcome to the official website of Valmiki Sena Punjab. Join us!",
+        "announcement": "Welcome to the official website of Bhagwan Valmiki Sena Punjab. Join us!",
         "nav_home": "Home",
         "nav_about": "About Us",
         "nav_events": "Events",
